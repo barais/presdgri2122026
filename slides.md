@@ -147,7 +147,7 @@ del { color: red; text-decoration-thickness: 3px; }
 layout: center
 ---
 
-# Le constat : un métier qui évolue vite
+# Le constat : un métier de chercheur qui évolue vite
 
 <div class="grid grid-cols-3 gap-4 pt-4">
   <div class="border rounded-lg p-4 shadow-sm">
