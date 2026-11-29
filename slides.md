@@ -285,7 +285,7 @@ Un couteau suisse protéiforme pour le traitement textuel :
 </v-clicks>
 
 ::right::
-<div class="ml-6 p-4 rounded-lg bg-gray-100 dark:bg-gray-800 border-l-4 border-amber-500">
+<div v-click class="ml-6 p-4 rounded-lg bg-gray-100 dark:bg-gray-800 border-l-4 border-amber-500">
   <div class="font-bold text-amber-600">Le piège de la posture</div>
   <p class="text-sm mt-2">
     <i>« Bottes de 7 lieues si on comprend ce qu'on fait, déconnecteur de cerveau sinon. »</i>
