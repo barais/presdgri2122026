@@ -174,7 +174,7 @@ Notre réponse : <b>expérimenter</b> — de façon encadrée, sur des infrastru
 
 ---
 
-# 1. Au-delà du chercheur : l'immatériel et le service
+# 1. Au-delà du chercheur
 
 <div class=" text-gray-600 mb-4">
 La mutation ne touche pas que la recherche : tout métier qui <b>manipule de l'immatériel</b> ou <b>rend un service</b>
