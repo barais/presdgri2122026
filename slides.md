@@ -905,4 +905,11 @@ layout: center
 Merci — place à vos questions.
 </div>
 
+<div v-click class="mt-8 text-sm font-bold">
+
+[Et si on allait plus loin ...](https://olivier.barais.fr/agentic.module0)
+
+
+</div>
+
 <!-- Notes : Ouverture. Si la rectrice le souhaite, proposer un atelier de prise en main pour ses équipes. -->
