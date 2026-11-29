@@ -20,6 +20,7 @@ highlighter: shiki
 mdc: true
 pdf: true
 export: true
+download: true
 transition: slide-left
 # enable Comark Syntax: https://comark.dev/syntax/markdown
 comark: true
@@ -896,8 +897,9 @@ layout: center
 1. 🔬 **Poursuivre la recherche** — création de 2 nouvelles équipes de recherche avec le **centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
 2. 📈 **Étendre** l'expérimentation — doctorants, équipes, comités de lecture
 3. 📋 **Formaliser** les usages — charte, cadre d'usage
-4. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
-5. 🎓 **Former** personnels et étudiants
+4. ⚠️ **Comprendre et mitiger** l'ensemble des risques liés à l'agentique
+5. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
+6. 🎓 **Former** personnels et étudiants
 
 <div class="mt-8 text-xl font-bold">
 Merci — place à vos questions.
