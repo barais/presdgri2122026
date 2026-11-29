@@ -699,10 +699,13 @@ Comme la TV branchée sur un service de streaming : le contenu est produit aille
 <!-- Notes : Analogie messagerie aussi possible (Thunderbird + serveur de mail). Le point clé : on découple l'outil du cerveau. C'est ce qui rend la mutation du métier absorbable. -->
 
 ---
-layout: two-cols
+layout: two-cols-header
 ---
 
 # 4. L'architecture
+
+
+::left::
 
 <diagramme>
 <div class="border rounded-lg p-4 mb-3 shadow-sm bg-white">
