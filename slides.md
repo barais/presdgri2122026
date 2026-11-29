@@ -1103,13 +1103,14 @@ layout: center
 
 # 8. Et maintenant ?
 
-1. 🔬 **Poursuivre la recherche** — création de 2 nouvelles équipes de recherche avec le **centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
-2. 📈 **Étendre** l'expérimentation de manière raisonnée — doctorants, équipes
-3. 🧩 **Réinventer notre système** — Course aux articles, aux citations, appel à projets, ...
-4. 🤝 **Mutualiser** les ressources à l'échelle nationale — CINES (GENCI), AMUE, DINUM
-5. 📋 **Formaliser** les usages — charte, cadre d'usage
-6. 🎓 **Former** personnels et étudiants (sur la technologie et son usage)
-7. ⚠️ **Comprendre et essayer de mitiger** l'ensemble des risques liés à l'agentique
+1. 🔬 **Poursuivre la recherche** — <i>e.g.</i> création de 2 nouvelles équipes de recherche commune **IRISA/centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
+2. 📈 **Étendre** l'expérimentation de manière raisonnée — doctorants, équipes, services
+3. 🤝 **Mutualiser** les ressources à l'échelle nationale — CINES (GENCI), AMUE, DINUM
+4. 📋 **Formaliser** les usages — charte, cadre d'usage
+5. 🎓 **Former** personnels et étudiants (sur la technologie et son usage)
+6. ⚠️ **Comprendre et essayer de mitiger** l'ensemble des risques liés à l'agentique
+7. 🧩 **Réinventer notre système** — Course aux articles, aux citations, appel à projets, ...
+
 
 
 <!-- Notes : Ouverture. Si la rectrice le souhaite, proposer un atelier de prise en main pour ses équipes. -->
