@@ -48,7 +48,7 @@ layout: center
 
 # Au programme
 0. **Disclamer** 
-1. **Le constat** — un métier qui évolue vite
+1. **Le constat** — nos métiers évoluent vite
 2. **Quelques rappels sur l'agentique**  — L’IA arrête de répondre. Elle agit, calcule, fabrique des hypothèses, des plans d'expériences ...
 3. **Une première démo**
 4. **Une trajectoire pour l'ESR** — de RAGaRenn à la fédération ILaaS
@@ -211,7 +211,7 @@ La mutation ne touche pas que la recherche : tout métier qui <b>manipule de l'i
 </div>
 
 <div class="mt-3 p-3 bg-gray-100 rounded-lg text-center text-sm">
-Le point commun : des <b>routines informationnelles</b> prises en charge par des agents — les métiers se <b>redéfinissent</b> et montent en valeur, ils ne disparaissent pas (en tout cas, on espère ;).
+Le point commun : des <b>routines informationnelles</b> prises en charge par des agents — les métiers se <b>redéfinissent</b> et montent en valeur, ils ne disparaissent pas (en tout cas, on espère ... ;).
 </div>
 
 <!-- Notes : On sort du cadre de la recherche pour montrer que la bascule concerne une large part de l'activité des services. L'appel à projets est l'exemple le plus parlant pour l'auditoire (montage de dossiers). Message positif : les agents absorbent la besogne, l'humain récupère le jugement et la relation. -->
