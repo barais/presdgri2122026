@@ -1,0 +1,888 @@
+---
+# try also 'default' to start simple
+theme: seriph
+# random image from a curated Unsplash collection by Anthony
+# like them? see https://unsplash.com/collections/94734566/slidev
+background: https://cover.sli.dev
+# some information about your slides (markdown enabled)
+title: Chercheur, un métier en pleine mutation
+info: |
+  ## Démo : review de papier assistée par IA
+  Claude Code + Skills académiques + ILaaS — cloud souverain de l'ESR
+# apply UnoCSS classes to the current slide
+class: text-center
+# https://sli.dev/features/drawing
+drawings:
+  persist: false
+# slide transition: https://sli.dev/guide/animations.html#slide-transitions
+colorSchema: light
+highlighter: shiki
+mdc: true
+pdf: true
+export: true
+transition: slide-left
+# enable Comark Syntax: https://comark.dev/syntax/markdown
+comark: true
+# duration of the presentation
+duration: 35min
+layout: cover
+---
+# Un voyage au coeur de la vie de laboratoire
+
+## L’IA arrête de répondre. Elle agit, calcule, fabrique des hypothèses, des plans d'expériences ...
+
+*De RAGaRenn vers ILaaS : expérimenter au sein du cloud fédéré de l'ESR*
+
+<div class="pt-12">
+<span class="px-2 py-1 rounded">
+Démo live
+</span>
+</div>
+
+<!-- Notes : Accueil. Le titre est volontairement large : c'est le constat de départ. La présentation elle-même est un bout de la démonstration (Slidev + agents, rédigée avec un modèle hébergé sur ILaaS). -->
+
+---
+layout: center
+---
+
+# Au programme
+0. **Disclamer** 
+1. **Le constat** — un métier qui évolue vite
+2. **Quelques rappels sur l'agentique**  — L’IA arrête de répondre. Elle agit, calcule, fabrique des hypothèses, des plans d'expériences ...
+3. **Une première démo**
+4. **Une trajectoire pour l'ESR** — de RAGaRenn à la fédération ILaaS
+     -  Le principe:  votre harnais, vos outils, vos données chez vous, le cerveau dans un cloud souverain
+6. **Une seconde démo** — la review d'un article de recherche *(live)*
+7. **Ce que ça change** pour l'Université
+
+<!-- Notes : Annoncer qu'on garde la partie technique brève et qu'on se concentre sur le sens. -->
+
+
+---
+layout: image-right
+image: /img/olivierbarais.png
+---
+
+# Olivier Barais
+
+**Prof. @Univ. Rennes — IRISA/INRIA**  [🌐](https://olivier.barais.fr)
+
+
+## Mes domaines d'expertise
+
+- 🔒 Secure Software Supply Chain
+- 🏗️ Dynamic software architecture
+- 🧩 Software language engineering
+- 🌐 Distributed systems
+- ☁️ Cloud computing
+- 📐 Model-driven engineering
+
+
+
+
+
+---
+layout: default
+---
+
+<div class="slide-flex">
+
+  <div class="flex-photo-side">
+    <img src="/img/notanai.png" class="flex-photo" alt="Olivier Barais en mode flex" />
+  </div>
+
+  <div class="flex-text">
+
+# ~~AI~~ Researcher ?
+
+
+> ⚠️ **Je ne suis pas un chercheur en IA.**
+
+Mes travaux portent sur l'ingénierie logicielle, pas sur l'IA :
+
+- 🔒 Secure Software Supply Chain
+- 🏗️ Dynamic software architecture
+- 🧩 Software language engineering
+- 🌐 Distributed systems
+- ☁️ Cloud computing
+- 📐 Model-driven engineering
+- 🏴󠁵󠁳󠁩󠁡󠁿 ~~IA…~~
+
+
+</div>
+</div>
+
+<style>
+del { color: red; text-decoration-thickness: 3px; }
+.image-left-container .slidev-layout { background: #fafafa; }
+
+  .slide-flex {
+    display: flex;
+    align-items: center;        /* centrage vertical */
+    justify-content: space-between;
+    gap: 2rem;
+    height: 100%;
+  }
+  .flex-photo-side {
+    width: 40%;                 /* même proportion que le layout image-left */
+    flex-shrink: 0;
+  }
+  .flex-photo {
+    width: 100%;                /* -> on voit toute la largeur de l'image */
+    height: auto;               /* hauteur automatique, PAS toute la hauteur */
+    max-height: 65vh;           /* limite facultative pour rester compact */
+    object-fit: contain;        /* garantit aucune coupure */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .flex-text {
+    width: 55%;
+  }
+
+</style>
+
+
+---
+layout: center
+---
+
+# Le constat : un métier qui évolue vite
+
+<div class="grid grid-cols-3 gap-4 pt-4">
+  <div class="border rounded-lg p-4 shadow-sm">
+    📚&nbsp;&nbsp;<b>Lire</b><br/><span class="text-sm">50 pages de littérature, veille, synthèses d'articles</span>
+  </div>
+  <div class="border rounded-lg p-4 shadow-sm">
+    ✍️&nbsp;&nbsp;<b>Écrire</b><br/><span class="text-sm">articles, expertises, réponses aux relecteurs</span>
+  </div>
+  <div class="border rounded-lg p-4 shadow-sm">
+    ⚖️&nbsp;&nbsp;<b>Évaluer</b><br/><span class="text-sm">produire du code pour expérimenter, comités de lecture, reviews, contre-expertises</span>
+  </div>
+</div>
+
+La recherche change de vitesse. L'IA générative transforme chacun de ces gestes — tous les jours, un nouvel outil apparaît.
+
+<div class="absolute bottom-8 left-0 w-full text-center opacity-70 text-sm">
+Notre réponse : <b>expérimenter</b> — de façon encadrée, sur des infrastructures que nous maîtrisons.
+</div>
+
+<!-- Notes : 3 mots : lire / écrire / évaluer. C'est exactement ce que la démo de tout à l'heure va illustrer (l'évaluation = la review d'un article). -->
+
+
+---
+
+# 1. Au-delà du chercheur : l'immatériel et le service
+
+<div class=" text-gray-600 mb-4">
+La mutation ne touche pas que la recherche : tout métier qui <b>manipule de l'immatériel</b> ou <b>rend un service</b>
+</div>
+
+<div class="grid grid-cols-3 gap-4 text-sm mt-4">
+  <div class="border-t-4 border-teal-500 rounded-lg p-4 shadow-sm">
+    <b>📄 Appels à projets</b><br/>
+    <span class="text-xs">Rédaction des réponses, montage des dossiers, coordination des échéances</span>
+  </div>
+  <div class="border-t-4 border-blue-500 rounded-lg p-4 shadow-sm">
+    <b>🧾 Administration & finance</b><br/>
+    <span class="text-xs">Courriers, marchés publics, demandes de subvention, reporting</span>
+  </div>
+  <div class="border-t-4 border-purple-500 rounded-lg p-4 shadow-sm">
+    <b>🎓 Enseignement</b><br/>
+    <span class="text-xs">Supports de cours, évaluations, suivi et réponses aux étudiants</span>
+  </div>
+  <div class="border-t-4 border-green-500 rounded-lg p-4 shadow-sm">
+    <b>🏥 Santé, droit, finance</b><br/>
+    <span class="text-xs">Comptes rendus, synthèses, veille réglementaire, expertises</span>
+  </div>
+  <div class="border-t-4 border-amber-500 rounded-lg p-4 shadow-sm">
+    <b>📋 Gestion de projet</b><br/>
+    <span class="text-xs">CR de réunion, planification, tableaux de bord, reporting</span>
+  </div>
+  <div class="border-t-4 border-rose-500 rounded-lg p-4 shadow-sm">
+    <b>🛎️ Communication & support</b><br/>
+    <span class="text-xs">FAQ, notes de service, réponses type, newsletters</span>
+  </div>
+</div>
+
+<div class="mt-3 p-2 bg-teal-50 dark:bg-teal-950 border-2 border-teal-500 rounded-xl shadow-sm text-sm">
+  <b>🔧 Construire ses propres outils</b><br/>
+  <span class="text-xs">Le vrai accélérateur : on ne subit plus les outils des éditeurs. Chacun se <b>fabrique ses propres skills, connecteurs (MCP) et automatisations</b> pour accélérer son propre travail.</span>
+</div>
+
+<div class="mt-3 p-3 bg-gray-100 rounded-lg text-center text-sm">
+Le point commun : des <b>routines informationnelles</b> prises en charge par des agents — les métiers se <b>redéfinissent</b> et montent en valeur, ils ne disparaissent pas (en tout cas, on espère ;).
+</div>
+
+<!-- Notes : On sort du cadre de la recherche pour montrer que la bascule concerne une large part de l'activité des services. L'appel à projets est l'exemple le plus parlant pour l'auditoire (montage de dossiers). Message positif : les agents absorbent la besogne, l'humain récupère le jugement et la relation. -->
+
+<style>
+.text-xs {
+  font-size: 0.85em;
+}
+.text-sm {
+  font-size: 0.85em;
+}
+
+</style>
+
+
+---
+layout: default
+---
+
+# 1. Rappel: LLM = la boîte noire
+
+<div class="text-xl text-emerald-600 font-semibold mb-6">
+  « Un LLM n'est ni un oracle, ni une base de données de faits : c'est un prédicteur statistique. »
+</div>
+
+<div class="grid grid-cols-3 gap-4 my-6 items-center text-center">
+  <div class="p-4 rounded-xl border border-gray-300 bg-gray-50 dark:bg-gray-800">
+    <div class="font-bold text-lg">Texte en entrée (Prompt)</div>
+    <div class="text-xs text-gray-500 mt-2 font-mono">"Le chat mange la..."</div>
+  </div>
+  <div class="p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950 font-mono text-sm">
+    <div class="font-bold">Boîte noire (LLM)</div>
+    <div class="text-xs text-gray-500 mt-1">100B+ paramètres</div>
+    <div class="text-xs text-emerald-600 mt-1">P(token | contexte)</div>
+  </div>
+  <div class="p-4 rounded-xl border border-gray-300 bg-gray-50 dark:bg-gray-800">
+    <div class="font-bold text-lg">Prochain token</div>
+    <div class="text-xs text-emerald-500 mt-2 font-mono font-bold">"souris" (87%)</div>
+  </div>
+</div>
+
+<v-clicks>
+
+- **Génération auto-régressive :** il injecte le token prédit à la fin de la phrase et recommence, mot après mot.
+- **Illusion de pensée :** La cohérence apparente découle d'un calcul de vraisemblance sur des téraoctets de données textuelles humaines.
+- **Règle d'or :** Demander un fait brut à un modèle pur sans outil externe est une erreur de casting conceptuelle.
+
+</v-clicks>
+
+---
+layout: two-cols-header
+---
+
+# 2. Qu'est-ce qu'il sait faire ?
+
+Un couteau suisse protéiforme pour le traitement textuel :
+
+::left::
+<v-clicks>
+
+- ✍️ **Génération & Reformulation**
+  - Rédaction, adaptation de style, synthèse de documents longs
+- 🔄 **Traduction universelle**
+  - Entre langues naturelles (FR ↔ EN)
+  - Vers des formats structurés (Texte ↔ JSON, SQL, RegExp)
+- 💻 **Programmation assistée**
+  - Écriture de boilerplate, détection de bugs, conversion de langages (Python ↔ OCaml)
+
+</v-clicks>
+
+::right::
+<div class="ml-6 p-4 rounded-lg bg-gray-100 dark:bg-gray-800 border-l-4 border-amber-500">
+  <div class="font-bold text-amber-600">Le piège de la posture</div>
+  <p class="text-sm mt-2">
+    <i>« Bottes de 7 lieues si on comprend ce qu'on fait, déconnecteur de cerveau sinon. »</i>
+  </p>
+  <p class="text-xs text-gray-500 mt-2">
+    Le LLM produit du code ou des textes plausibles, jamais garantis formellement corrects sans validation humaine ou <b>outillée</b>.
+  </p>
+</div>
+
+---
+layout: two-cols-header
+---
+
+# 2. Du Chatbot à l'Agent
+
+La rupture fondamentale : **parler vs agir**.
+
+::left::
+### Le Chatbot (Passif)
+- **Rôle :** Conseiller, rédacteur, synthétiseur
+- **Entrée :** Texte pur (le prompt)
+- **Sortie :** Texte pur (la complétion)
+- **Monde extérieur :** Hermétique, aucun impact
+- **Limites :** 
+  - Ne sait pas ce qui s'est passé il y a 5 min
+  - Ne peut pas réserver un billet ou fermer un ticket GitHub
+
+::right::
+<div class="ml-4">
+
+### L'Agent (Actif)
+- **Rôle :** Opérateur orienté vers un **objectif**
+- **Action :** Dispose d'**effets de bord**
+  - Lit une base de données
+  - Écrit un fichier sur disque
+  - Appelle une API de paiement
+- **Rétroaction :** Observe le résultat de son action et corrige sa trajectoire en cas d'erreur
+
+</div>
+
+---
+layout: default
+---
+
+# 2.1. Vue d'ensemble : Les 5 piliers de l'agent
+
+Un agent n'est pas un bloc monolithique, mais un assemblage de 5 composants interconnectés :
+
+<div class="mt-4 flex justify-center">
+
+```mermaid {scale: 0.75}
+graph LR
+    subgraph AGENT ["Système Agentique"]
+        G[🎯 But / Objectif] --> B[🧠 Cerveau : LLM]
+        M[(💾 Mémoire)] <--> B
+        B <--> T[🛠️ Outils / Tools]
+    end
+    T <--> E[🌍 Monde Extérieur / APIs / OS]
+    
+    style B fill:#0d9488,stroke:#14b8a6,stroke-width:2px,color:#fff
+    style AGENT fill:#f8fafc,stroke:#cbd5e1,stroke-width:1px
+    style G fill:#f1f5f9,stroke:#94a3b8,color:#000
+    style M fill:#f1f5f9,stroke:#94a3b8,color:#000
+    style T fill:#f1f5f9,stroke:#94a3b8,color:#000
+    style E fill:#e2e8f0,stroke:#64748b,color:#000
+```
+
+</div>
+
+<div class="grid grid-cols-5 gap-2 mt-6 text-center text-xs">
+  <div class="p-2 border rounded bg-gray-50 dark:bg-gray-800"><b>1. Le But</b><br/>La mission & ses critères de succès</div>
+  <div class="p-2 border rounded bg-teal-50 dark:bg-teal-950 font-bold border-teal-500">2. Le Cerveau<br/>Raisonnement & planification</div>
+  <div class="p-2 border rounded bg-gray-50 dark:bg-gray-800"><b>3. Les Outils</b><br/>Capacité d'agir et d'observer</div>
+  <div class="p-2 border rounded bg-gray-50 dark:bg-gray-800"><b>4. La Mémoire</b><br/>Court terme vs Long terme</div>
+  <div class="p-2 border rounded bg-gray-50 dark:bg-gray-800"><b>5. La Boucle</b><br/>Percevoir ➔ Décider ➔ Agir</div>
+</div>
+
+---
+layout: two-cols-header
+---
+
+# 2.2. Le Cerveau : Le LLM comme moteur cognitif
+
+Dans l'agent, le LLM n'est pas utilisé pour sa "culture", mais comme **machine à états sémantique**.
+
+::left::
+### Ses responsabilités :
+- **Compréhension d'intention :** Traduire un besoin flou en action précise.
+- **Planification (Task Planning) :** Décomposer un problème complexe en étapes séquentielles.
+- **Sélection d'outils :** Choisir *quel* outil appeler avec *quels* paramètres formels.
+- **Auto-évaluation :** Juger si l'observation reçue résout le problème ou s'il faut changer de stratégie.
+
+::right::
+<div class="ml-4 p-4 rounded-xl border border-teal-500/30 bg-teal-50 dark:bg-teal-950">
+  <div class="font-bold text-teal-600 mb-2">Le bon modèle pour le bon rôle</div>
+  <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+    Tous les modèles ne font pas de bons "cerveaux" d'agents :
+  </p>
+  <ul class="text-xs mt-2 space-y-2">
+    <li><b>Modèles rapides (ex. Haiku, GPT-4o-mini) :</b> très bons pour les sous-tâches simples (extraction, résumé d'un outil).</li>
+    <li><b>Modèles de raisonnement (ex. o1, R1, Sonnet) :</b> indispensables pour l'orchestration principale, le backtracking et la détection d'erreurs d'exécution.</li>
+  </ul>
+</div>
+
+---
+layout: default
+---
+
+# 2.3. Les Mains et les Sens : Les Outils (Tools)
+
+Sans outils, un LLM n'a aucun effet de bord. Les outils transforment une intention en calcul déterministe.
+
+<div class="grid grid-cols-4 gap-4 mt-6 text-xs">
+  <div class="p-3 border rounded bg-gray-50 dark:bg-gray-800">
+    <div class="font-bold text-teal-600 text-sm mb-1">🌐 Recherche Web & Scraping</div>
+    Accès à l'information en temps réel, documentation technique fraîche, vérification de faits.
+    <div class="mt-2 text-gray-400 font-mono text-[10px]">Tavily, Perplexity API, Playwright</div>
+  </div>
+  <div class="p-3 border rounded bg-gray-50 dark:bg-gray-800">
+    <div class="font-bold text-teal-600 text-sm mb-1">💻 Interpréteur de code</div>
+    Exécution sandboxée de code généré pour faire des calculs précis, manipuler des fichiers ou tracer des graphes.
+    <div class="mt-2 text-gray-400 font-mono text-[10px]">Python REPL, E2B, Docker sandbox</div>
+  </div>
+  <div class="p-3 border rounded bg-gray-50 dark:bg-gray-800">
+    <div class="font-bold text-teal-600 text-sm mb-1">🗄️ Accès Données / SQL</div>
+    Interrogation de bases relationnelles ou d'APIs métiers internes (CRM, ERP, Jira).
+    <div class="mt-2 text-gray-400 font-mono text-[10px]">Text-to-SQL, GraphQL, REST connectors</div>
+  </div>
+  <div class="p-3 border rounded bg-gray-50 dark:bg-gray-800">
+    <div class="font-bold text-teal-600 text-sm mb-1">🔌 Connecteurs Système</div>
+    Intéraction directe avec le système de fichiers, git, ou l'envoi d'e-mails.
+    <div class="mt-2 text-gray-400 font-mono text-[10px]">MCP Servers, Bash CLI, GitHub API</div>
+  </div>
+</div>
+
+<div class="mt-6 p-3 bg-amber-50 dark:bg-amber-950 border border-amber-400 rounded text-xs">
+  ⚠️ <b>Règle de conception (heuristique) :</b> En prompting direct (toutes les signatures d'outils dans le contexte), visez moins de <b>10-15 outils par agent</b> : au-delà, le taux d'erreur de sélection grimpe. Si vous devez exposer bien plus d'outils, ne gonflez pas le contexte : adossez un <b>retriever d'outils</b> (sous-ensemble pertinent sélectionné par recherche avant l'appel LLM) — on tient alors des catalogues de plusieurs centaines d'outils.
+</div>
+
+---
+layout: two-cols-header
+---
+
+# 2.4. Zoom Protocole : MCP (Model Context Protocol)
+
+Comment éviter l'enfer d'intégration des $N$ modèles avec les $M$ outils ?
+
+::left::
+
+<div>
+
+### Le standard ouvert (Anthropic, 2024)
+- **Le problème historique :** Chaque framework (LangChain, LlamaIndex, CrewAI) réécrivait ses propres connecteurs Jira, GitHub, Postgres...
+- **La solution MCP :** Le « port USB-C » de l'IA. Un protocole universel basé sur **JSON-RPC 2.0**.
+- **Les primitives de base d'un serveur MCP :**
+  - 🛠️ **Tools :** Fonctions exécutables par le modèle (*actions*)
+  - 📄 **Resources :** Données en lecture seule (*contexte, logs, fichiers*)
+  - 💬 **Prompts :** Modèles d'instructions pré-paramétrés
+  - 🤖 **Sampling :** le serveur peut aussi demander une inférence LLM au client
+</div>
+
+> ⚠️ *Précision : protocole open-source (Anthropic, 2024), pas une norme d'organisme de standardisation (IETF/W3C). L'écosystème évolue vite : interopérabilité agent↔agent via A2A (2025).*
+
+
+
+::right::
+
+
+```mermaid
+graph TD
+    subgraph CLIENT ["Hôte / Client Agent"]
+        LLM[Agent / IDE / Claude Desktop]
+    end
+
+    subgraph PROTOCOL ["Protocole MCP (JSON-RPC)"]
+        direction TB
+        LLM <-->|Découverte & Appels| S1[Serveur MCP GitHub]
+        LLM <-->|Découverte & Appels| S2[Serveur MCP Postgres]
+        LLM <-->|Découverte & Appels| S3[Serveur MCP Fichiers Locaux]
+    end
+
+    style CLIENT fill:#f8fafc,stroke:#94a3b8
+    style PROTOCOL fill:#f0fdfa,stroke:#0d9488
+    style LLM fill:#0d9488,color:#fff
+```
+
+<div class="mt-2 p-2 bg-teal-50 dark:bg-teal-950 border border-teal-500/40 rounded text-[11px] text-gray-600 dark:text-gray-300">
+  💡 <b>Bénéfice :</b> Vous développez un serveur MCP pour votre outil interne <i>une seule fois</i>, et il devient instantanément utilisable par n'importe quel agent ou IDE compatible.
+
+</div>
+<style>
+li {
+  font-size: 0.85em;
+}
+</style>
+
+
+
+---
+layout: default
+---
+
+# 2.5. Le Harnais (Harness) : L'armure de l'agent
+
+<div class="text-teal-600 font-semibold mb-4">
+  « On ne lâche jamais un LLM nu dans la nature : on l'enferme dans un harnais logiciel strict. »
+</div>
+
+Le **harnais** est le cadre logiciel déterministe qui pilote, bride et surveille l'agent pendant son cycle de vie. Il remplit deux fonctions vitales :
+
+<div class="grid grid-cols-2 gap-6 mt-4 text-xs">
+
+<div class="p-4 border-2 border-teal-500 rounded-xl bg-teal-50 dark:bg-teal-950">
+  <div class="font-bold text-sm text-teal-600 mb-2">🛡️ 1. Le Harnais d'Exécution (Runtime)</div>
+  <div class="text-gray-500 mb-3 italic">Garantir la sécurité et la stabilité en production</div>
+
+  <ul class="space-y-2">
+    <li><b>Garde-fous de budget :</b> Plafond strict de tokens ($) et timeout temporel par session.</li>
+    <li><b>Interception des actions critiques :</b> Bloquer les commandes destructrices (<code>DROP TABLE</code>, <code>rm</code>) et forcer une validation humaine (*Human-in-the-loop*).</li>
+    <li><b>Isolation d'environnement :</b> Exécution du code dans une sandbox étanche (MicroVM / Docker éphémère).</li>
+    <li><b>Télémétrie & Tracing :</b> Capture pas-à-pas (OpenTelemetry) pour rejouer les runs en cas de bug.</li>
+  </ul>
+</div>
+
+<div class="p-4 border rounded-xl bg-gray-50 dark:bg-gray-800">
+  <div class="font-bold text-sm text-indigo-500 mb-2">🧪 2. Le Harnais d'Évaluation (Eval)</div>
+  <div class="text-gray-500 mb-3 italic">Mesurer scientifiquement la performance</div>
+
+  <ul class="space-y-2">
+    <li><b>Banc d'épreuve reproductible :</b> Rejouer l'agent sur un ensemble de scénarios figés (ex. benchmarks style SWE-bench).</li>
+    <li><b>Détection de régressions :</b> Vérifier qu'un changement de prompt ou de modèle ne casse pas 15% des cas passants.</li>
+    <li><b>Asserters automatisés :</b> Vérifier l'état final du système plutôt que le texte produit (ex: <i>« le test unitaire du repo passe-t-il au vert ? »</i>).</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="mt-6 p-2 bg-gray-100 dark:bg-gray-800 rounded text-center text-xs font-mono">
+  👉 <b>Retenez cette règle d'ingénieur :</b> L'intelligence est dans le modèle, mais la fiabilité industrielle est dans le <u>harnais</u>.
+</div>
+```
+
+
+
+---
+layout: default
+---
+
+
+# 2.6. Synthèse du Vocabulaire Agentique
+
+<div class="p-5 bg-teal-50 dark:bg-teal-950 border border-teal-500 rounded-xl space-y-3">
+  <div class="font-bold text-teal-600 text-lg">L'anatomie complète d'un Agent :</div>
+  <ul class="text-sm space-y-2">
+    <li>🧠 <b>Cerveau :</b> Le LLM pilote le <i>contrôle</i> (plan, sélection, transition) ; sa « culture » sert ses décisions, pas la sortie. Déléguez le calcul exact aux outils — par fiabilité, pas par incapacité.</li>
+    <li>🛠️ <b>Outils :</b> Fonctions typées rigoureuses (API, Sandbox, SQL) qui fournissent l'<b>action</b>, l'<b>observation</b> et l'exactitude déterministe.</li>
+    <li>💾 <b>Mémoire :</b> Court terme (scratchpad élagué) pour l'exécution en cours ; Long terme (Vector / Key-Value / Graph) pour la persistance.</li>
+    <li>🎯 <b>But :</b> Objectif mesurable, décomposé en sous-étapes, avec conditions d'arrêt explicites (<code>FINAL_ANSWER</code>, <code>max_iterations</code>).</li>
+    <li>🔁 <b>Cycle :</b> Boucle itérative <code>Percevoir ➔ Raisonner ➔ Agir ➔ Observer</code> — structurée, encadrée, mais dont chaque décision reste <b>stochastique</b>.</li>
+    <li>🛡️ <b>Harnais :</b> L'armure <u>transversale</u> qui <b>pilote, bride, isole et évalue</b> l'agent — c'est lui qui garantit la fiabilité industrielle (le modèle est intelligent, le harnais est sûr).</li>
+    <li>🔒 <b>Sécurité :</b> Toute sortie d'outil est une <b>donnée, jamais une instruction</b> (anti-injection) — privilèges minimaux, validation humaine sur les actions sensibles.</li>
+  </ul>
+</div>
+
+<div class="mt-6 text-center text-sm text-gray-500">
+  <div class="font-medium text-teal-600">En une phrase : <i>un agent = un LLM sous contrôle, une mémoire, des outils — et un harnais qui rend l'ensemble fiable.</i></div>
+  <div class="mt-2 text-xs text-gray-400">👉 Module 4 à suivre : les 4 patrons de conception agentiques.</div>
+</div>
+
+----
+
+# 3. 🎬 Démo live & en route vers la stratégie nationale
+
+<div class="grid grid-cols-2 gap-4 text-sm mt-4">
+
+<div class="border-t-4 border-green-500 rounded-lg p-4 shadow-sm">
+  <div class="font-bold text-green-700 mb-2">✍️ Démo — la lettre de remerciement</div>
+  <ul class="space-y-1.5">
+    <li>Un harnais (<b>Hermes</b>), le cerveau (<b>ILaaS</b>)</li>
+    <li>Aucun skill mais un mcp avec wordcraft</li>
+    <li>L'agent <b>draft une lettre de remerciement</b> — ton adapté, structure propre, en quelques secondes/minutes</li>
+    <li><b>Humain dans la boucle</b> : la signature et le dernier mot restent nôtres</li>
+  </ul>
+  <div class="mt-3 text-xs opacity-70">→ Le même dispositif produit des artefacts très différents : seule la <b>compétence</b> ou les <b>outils</b> à disposition de l'agent changent.</div>
+</div>
+
+<div class="border-t-4 border-blue-500 rounded-lg p-4 shadow-sm">
+  <div class="font-bold text-blue-700 mb-2">Quel trajectoire pour l'ESR</div>
+  <ul class="space-y-1.5">
+    <li>Vers une infrastructure fédérée <b>ouverte à l'ensemble de l'ESR</b></li>
+  </ul>
+  <div class="mt-3 text-xs opacity-70">→ D'un ensemble d'initiatives locales (<i>e.g.</i> RAGaRenn) devient un <b>socle national, mutualisé et souverain</b>.</div>
+</div>
+
+</div>
+
+
+<!-- Notes : Cette slide fait le pont entre la technique (l'agent) et le politique (l'échelle). La lettre de remerciement montre que le dispositif s'applique à la besogne administrative du labo, pas seulement à la recherche. On relie au projet national : même infrastructure, mêmes compétences, mutualisées. -->
+
+---
+
+# 3. Et pourquoi pas tout simplement s'abonner ?
+
+<div class="text-lg text-gray-600 mb-4">
+La question honnête à se poser. Et la réponse tient moins au <b>modèle</b> qu'à <b>qui l'héberge</b>.
+</div>
+
+<div class="grid grid-cols-2 gap-4 text-sm mt-4">
+
+<div class="border-t-4 border-green-500 rounded-lg p-4 shadow-sm">
+  <div class="font-bold text-green-700 mb-2">D'accord : oui, c'est excellent</div>
+  <ul class="space-y-1.5">
+    <li>🥇 Des modèles au meilleur niveau mondial</li>
+    <li>🎨 Un outillage soigné et prêt à l'emploi</li>
+    <li>⚡ Une mise en route quasi immédiate</li>
+  </ul>
+  <div class="mt-3 text-xs opacity-70">Le chemin de moindre résistance est réel — c'est pourquoi il faut un <b>argument de fond</b>, pas un réflexe.</div>
+</div>
+
+<div class="border-t-4 border-amber-500 rounded-lg p-4 shadow-sm">
+  <div class="font-bold text-amber-700 mb-2">Mais, pour un service public : trois freins</div>
+  <ul class="space-y-1.5">
+    <li>🔒 <b>Souveraineté</b> — articles, données médicales ou étudiantes, code, négociations… transitent hors de notre contrôle, vers un acteur privé étranger.</li>
+    <li>💶 <b>Coût</b> — une licence par tête, ~1000+ personnels, facture qui croît avec l'usage et une dépendance à l'abonnement.</li>
+    <li>🕳️ <b>Fuite de données</b> — chaque prompt expose des fragments sensibles qu'on ne maîtrise ni ne récupère.</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="mt-6 p-3 bg-gray-100 rounded-lg text-center text-sm">
+C'est le cœur de la réponse ILaaS : <b>les mêmes modèles, les mêmes outils</b> — mais hébergés dans une infrastructure que l'ESR maîtrise.
+</div>
+
+<!-- Notes : On anticipe la contre-argumentation la plus fréquente (« pourquoi se compliquer la vie ? »). On concède d'emblée la qualité pour ne pas être caricatural, puis on pose les trois freins qui relèvent de la mission de service public : souveraineté, coût mutualisable, confidentialité. Enchaîne naturellement sur la trajectoire RAGaRenn → ILaaS. -->
+
+---
+
+# 4. La trajectoire : de RAGaRenn à ILaaS
+
+<div class="grid grid-cols-4 gap-3 text-sm mt-6">
+
+<div class="border rounded-lg p-3 shadow-sm">
+<b>2024</b><br/>🚀 <b>RAGaRenn</b> (Univ. Rennes)<br/><span class="text-xs">Assistant RAG open source, hébergé au datacenter régional de l'ESR breton (Eskemm Data)</span>
+</div>
+
+<div class="border rounded-lg p-3 shadow-sm">
+<b>Début 2025</b><br/>🤝 <b>Fédération ILaaS</b><br/><span class="text-xs">Mutualisation d'établissements partageant les mêmes constats</span>
+</div>
+
+<div class="border rounded-lg p-3 shadow-sm">
+<b>Aujourd'hui</b><br/>🌍 <b>~80 établissements</b><br/><span class="text-xs">Une infrastructure fédérée opérationnelle, ouverte à l'ensemble de l'ESR, 200+ applications
+Extension du consortium de 5 à 24 partenaires</span>
+
+</div>
+
+<div class="border rounded-lg p-3 shadow-sm">
+<b>Demain</b><br/>🛣️ <b>Feuille de route 2026</b><br/><span class="text-xs">Perspectives de mutualisation nationale —  CINES (GENCI), AMUE, DINUM</span>
+</div>
+
+</div>
+
+<div class="mt-6 p-3 bg-gray-100 rounded-lg text-center">
+Une IA alternative : <b>souveraine, sobre, résiliente, de confiance</b> — face aux solutions commerciales
+</div>
+
+<div class="mt-6 p-3 bg-gray-100 rounded-lg text-center">
+Une dynamique  : <b>à l'origine portée par l'Université</b> — avec un soutien de collègues du laboratoire à leurs heures perdues
+</div>
+
+
+<!-- Notes : RAGaRenn = le point de départ local. ILaaS = la mise à l'échelle collective. On souligne : même constat, démarche ascendante et fédérative, soutien du ministère. -->
+
+---
+layout: center
+---
+
+# 4. ILaaS, le principe en une phrase
+
+<div class="text-xl font-bold my-4">
+Votre <span class="text-primary">interface</span> reste chez vous,<br/>
+l'<span class="text-primary">intelligence</span> part dans un cloud souverain.
+</div>
+
+<div class="grid grid-cols-3 gap-4 text-sm mt-6">
+  <div class="border rounded-lg p-3 shadow-sm">💻 <b>Le logiciel client</b><br/>AnythingLLM, Claude Code, Hermes, pi.dev, … installés sur votre machine, avec vos habitudes</div>
+  <div class="border rounded-lg p-3 shadow-sm">🔌 <b>L'API</b><br/>un simple « lien », un standard ouvert (format OpenAI / Anthropic)</div>
+  <div class="border rounded-lg p-3 shadow-sm">🧠 <b>Le modèle</b><br/>hébergé sur l'infrastructure fédérée ILaaS</div>
+</div>
+
+<div class="mt-6 text-sm opacity-80">
+Comme la TV branchée sur un service de streaming : le contenu est produit ailleurs, on le consomme chez soi avec sa télécommande — sans verrouillage.
+</div>
+
+<!-- Notes : Analogie messagerie aussi possible (Thunderbird + serveur de mail). Le point clé : on découple l'outil du cerveau. C'est ce qui rend la mutation du métier absorbable. -->
+
+---
+layout: two-cols
+---
+
+# 4. L'architecture
+
+<diagramme>
+<div class="border rounded-lg p-4 mb-3 shadow-sm bg-white">
+  <b>VOTRE MACHINE</b><br/>
+  · Claude Code / Hermes / Pi (harnais + boucle agentique)<br/>
+  · Skills académiques (markdown)<br/>
+  · Fichiers, code, données <i>restent ici</i>
+</div>
+<div class="text-center text-2xl">⬇ 🔑 API (Bearer)</div>
+<div class="border rounded-lg p-4 shadow-sm bg-white">
+  <b>ILaaS — cloud souverain et fédéré de l'ESR</b><br/>
+  · Passerelle LiteLLM<br/>
+  · Modèles : Qwen, Mistral, Gemma…<br/>
+  · <i>devllm.ilaas.fr</i>
+</div>
+</diagramme>
+
+::right::
+
+<div class="pl-6">
+
+### Ce qui reste chez nous
+- Documents, base vectorielle, embeddings
+- Code, dépôt, hooks de sécurité
+- Le raisonnement *visible*, étape par étape
+
+### Ce qui part dans le cloud
+- Uniquement le **contexte nécessaire**
+- Extraits de documents, snippets de code
+- Le calcul du modèle, puis le retour
+
+<br/>
+
+✓ Confidentialité un peu mieux maîtrisée — on n'expose jamais tout, seulement le strict nécessaire. Mais beaucoup d'autres risques ...
+
+</div>
+
+<!-- Notes : L'important à faire passer : seuls des fragments utiles quittent la machine. On ne « donne pas ses données » à l'IA. -->
+
+---
+
+# 4. Evolution des modèles ouverts
+
+
+![](/img/d7.png)
+
+---
+layout: section
+---
+
+# 5. 🎬 Une seconde démo
+
+## La review d'un article de recherche, en direct
+
+<!-- Notes : Transition vers le live. On fait de la place : la partie la plus parlante est celle qui vient. -->
+
+---
+
+# 5. Le dispositif de la démo
+
+<div class="grid grid-cols-3 gap-4 text-sm mt-4">
+
+<div class="border-t-4 border-blue-500 rounded-lg p-4 shadow-sm">
+  <b>1. Le harnais</b><br/>
+  <b>Claude Code</b> — l'agent local qui observe, raisonne, agit, vérifie (boucle) et s'arrête à chaque étape pour notre confirmation.
+</div>
+
+<div class="border-t-4 border-green-500 rounded-lg p-4 shadow-sm">
+  <b>2. La compétence</b><br/>
+  <b>« Academic Paper Reviewer »</b> — un skill qui transforme l'agent en comité de lecture : 7 relecteurs spécialisés.
+</div>
+
+<div class="border-t-4 border-purple-500 rounded-lg p-4 shadow-sm">
+  <b>3. Le cerveau</b><br/>
+  <b>ILaaS</b> — le modèle tourne dans un cloud souverain de l'ESR. On change de modèle sans changer d'outil, ni de réflexes.
+</div>
+
+</div>
+
+<div class="mt-6 p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm">
+⚠️ Rappel essentiel : <b>humain dans la boucle</b>. La question de recherche, l'argument et l'interprétation restent les nôtres — l'IA aide sur la besogne.
+</div>
+
+<!-- Notes : Trois briques indépendantes qui se composent : harnais, compétence, cerveau. C'est le fil rouge de toute la présentation. -->
+
+---
+
+# 5. Ce que fait le skill « Paper Reviewer »
+
+<div class="grid grid-cols-2 gap-4 text-sm mt-4">
+  <div class="border rounded-lg p-4 shadow-sm">
+  👨‍🏫 <b>7 agents de relecture</b>, comme un vrai comité de rédaction :
+  <ul>
+  <li>3 relecteurs thématiques</li>
+  <li>1 relecteur méthodologique</li>
+  <li>1 vérificateur de citations — interroge Semantic Scholar pour traquer les références inventées</li>
+  </ul>
+  </div>
+  <div class="border rounded-lg p-4 shadow-sm">
+  🥊 <b>Un « Devil's Advocate »</b> qui attaque la thèse :
+  <ul>
+  <li>protocole <b>anti-sycophantie</b> — il ne peut pas se rétracter trop vite sous la pression</li>
+  <li>seuil de concession noté, pour éviter le biais de complaisance</li>
+  </ul>
+  </div>
+</div>
+
+<div class="mt-6 p-3 bg-gray-100 rounded-lg text-center text-sm">
+⚙️ <b>Frame-lock</b> : une IA qui critique une thèse reste souvent dans le cadre qu'on lui a donné — d'où un regard externe structuré. <br/>Le pipeline <b>s'arrête à chaque étape</b> pour notre validation.
+</div>
+
+<!-- Notes : C'est le cœur « scientifique » de la démo. On insiste sur les garde-fous : anti-sycophantie, vérification des citations, human-in-the-loop. -->
+
+---
+
+# 5. Déroulé de la démo *(live)*
+
+1. On lance **Claude Code** pointé vers ILaaS (une clé API, pas de GPU chez nous)
+2. On charge le skill « Academic Paper Reviewer »
+3. On lui soumet l'article — le fichier reste **local**
+4. **Observer** : l'agent lit l'article, découpe, cherche les faiblesses
+5. **Raisonner → agir → vérifier** : il produit une review structurée, critères par critères
+6. On **valide chaque étape** avant qu'il ne poursuive
+
+<div class="mt-8 text-sm opacity-70 text-center">
+⏱️ En autonomie sur la besogne ; le jugement scientifique reste nôtre.
+</div>
+
+<!-- Notes : Ici on fait la démo réelle. Le reste du discours tient en une phrase : regardez la besogne qu'on nous enlève, pas la décision. -->
+
+---
+
+# 5. Meta-démo : la boucle est bouclée
+
+<div class="mt-4 p-4 border rounded-lg shadow-sm text-sm">
+Cette présentation elle-même a été <b>rédigée, relue et structurée</b> avec le même dispositif :
+</div>
+
+<div class="grid grid-cols-3 gap-4 text-sm mt-4">
+  <div class="border rounded-lg p-3 shadow-sm">🛠️ <b>L'outil</b><br/>Slidev — des slides écrites en Markdown, versionnées, relues comme du code</div>
+  <div class="border rounded-lg p-3 shadow-sm">🤖 <b>L'agent</b><br/>Claude Code, qui a drafté et auto-reviewé ce support</div>
+  <div class="border rounded-lg p-3 shadow-sm">🧠 <b>Le cerveau</b><br/>des modèles du catalogue ILaaS, en infrastructure souveraine</div>
+</div>
+
+<div class="mt-4 text-sm opacity-80">
+Demain, « faire sa présentation » ou « relire un papier » se fera ainsi : <b>l'outil change, l'habitude reste, le cerveau est mutualisé.</b>
+</div>
+
+<!-- Notes : Effet démonstratif fort. On montre que le dispositif n'est pas un gadget de technicien : il produit ici, sous vos yeux, le support que vous regardez. -->
+
+
+---
+layout: center
+---
+
+# 6. Ce que ça change pour l'ESR
+
+<div class="grid grid-cols-2 gap-4 text-sm mt-4">
+  <div Uenclass="border-l-4 border-blue-500 pl-3">
+  🛡️ <b>Souveraineté & confiance</b><br/>composants open source, données gérées dans l'ESR, cadre d'usage co-construit
+  </div>
+  <div class="border-l-4 border-green-500 pl-3">
+  🌱 <b>Sobriété</b><br/>zéro GPU individuel ; mutualisation et frugalité (choix de modèles efficients)
+  </div>
+  <div class="border-l-4 border-purple-500 pl-3">
+  🔓 <b>Pas de verrouillage</b><br/>l'interface et le modèle évoluent indépendamment ; on change de modèle sans changer d'habitudes
+  </div>
+  <div class="border-l-4 border-amber-500 pl-3">
+  💶 <b>Coûts lisibles</b><br/>quotas et consommation maîtrisés, pas d'abonnement tout-compris chez un seul fournisseur
+  </div>
+</div>
+
+<div class="mt-6 p-3 bg-gray-100 rounded-lg text-center text-sm">
+Le meilleur des deux mondes : des outils familiers et soignés, adossés à des modèles puissants, <b>sans dépendance commerciale</b>.
+</div>
+
+
+---
+
+## 6. Où en est on ?
+
+
+![](/img/d16.png)
+
+
+---
+layout: center
+---
+
+# 6. Et maintenant ?
+
+1. 🔬 **Poursuivre la recherche** — création de 2 nouvelles équipes de recherche avec le **centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
+2. 📈 **Étendre** l'expérimentation — doctorants, équipes, comités de lecture
+3. 📋 **Formaliser** les usages — charte, cadre d'usage
+4. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
+5. 🎓 **Former** personnels et étudiants
+
+<div class="mt-8 text-xl font-bold">
+Merci — place à vos questions.
+</div>
+
+<!-- Notes : Ouverture. Si la rectrice le souhaite, proposer un atelier de prise en main pour ses équipes. -->
