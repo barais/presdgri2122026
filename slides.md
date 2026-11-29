@@ -588,12 +588,12 @@ zoom: 0.98
   <div class="mt-3 text-xs opacity-70">→ Le même dispositif produit des artefacts très différents : seule la <b>compétence</b> ou les <b>outils</b> à disposition de l'agent changent.</div>
 </div>
 
-<div class="border-t-4 border-blue-500 rounded-lg p-4 shadow-sm">
+<div v-click class="border-t-4 border-blue-500 rounded-lg p-4 shadow-sm">
   <div class="font-bold text-blue-700 mb-2">Quel trajectoire pour l'ESR</div>
   <ul class="space-y-1.5">
     <li>Vers une infrastructure fédérée <b>ouverte à l'ensemble de l'ESR</b></li>
   </ul>
-  <div class="mt-3 text-xs opacity-70">→ D'un ensemble d'initiatives locales (<i>e.g.</i> RAGaRenn) devient un <b>socle national, mutualisé et souverain</b>.</div>
+  <div class="mt-3 text-xs opacity-70">→ D'un ensemble d'initiatives locales (<i>e.g.</i> RAGaRenn) à un <b>socle national, mutualisé et souverain</b>.</div>
 </div>
 
 </div>
@@ -606,7 +606,7 @@ zoom: 0.98
 # 3. Et pourquoi pas tout simplement s'abonner ?
 
 <div class="text-lg text-gray-600 mb-4">
-La question honnête à se poser. Et la réponse tient moins au <b>modèle</b> qu'à <b>qui l'héberge</b>.
+La question honnête à se poser. Et la réponse tient moins au <b>modèle</b> qu'à <b>qui l'héberge</b>?
 </div>
 
 <div class="grid grid-cols-2 gap-4 text-sm mt-4">
@@ -683,7 +683,7 @@ layout: center
 
 <div class="text-xl font-bold my-4">
 Votre <span class="text-primary">interface</span> reste chez vous,<br/>
-l'<span class="text-primary">intelligence</span> part dans un cloud souverain.
+l'<span class="text-primary">intelligence</span> part dans un cloud fédéré et souverain.
 </div>
 
 <div class="grid grid-cols-3 gap-4 text-sm mt-6">
@@ -901,7 +901,7 @@ layout: center
 5. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
 6. 🎓 **Former** personnels et étudiants
 
-<div class="mt-8 text-xl font-bold">
+<div v-click class="mt-8 text-xl font-bold">
 Merci — place à vos questions.
 </div>
 
