@@ -54,7 +54,7 @@ layout: center
 4. **Une trajectoire pour l'ESR** — de RAGaRenn à la fédération ILaaS
      -  Le principe:  votre harnais, vos outils, vos données chez vous, le cerveau dans un cloud souverain
 6. **Une seconde démo** — la review d'un article de recherche *(live)*
-7. **Ce que ça change** pour l'Université
+7. **Ce que ça change** pour l'ESR
 
 <!-- Notes : Annoncer qu'on garde la partie technique brève et qu'on se concentre sur le sens. -->
 
