@@ -902,7 +902,7 @@ layout: section
 
 # 7. 🚨 Mais à quel prix ? Les problèmes de l'IA & de l'agentique
 
-## Une technologie qui va trop vite pour être soutenable
+## Une technologie qui va trop vite pour être soutenable ?
 
 <!-- Notes : Tournant de la présentation. Après avoir montré ce que la technologie permet, on pose lucidement la facture : rythme, énergie, ressources, et une cascade de risques. C'est ce qui justifie un cadre d'usage, pas un rejet ni un emballement. -->
 
@@ -952,7 +952,7 @@ Chaque semaine apporte un nouveau modèle, une nouvelle capacité. Le rythme de 
 <!-- Notes : Premier volet de la facture : le rythme. Rappeler que l'AI Act européen entre en application progressivement, et ne couvre qu'une partie du champ. -->
 
 ---
-zoom: 0.93
+zoom: 0.92
 ---
 
 # 7. Le coût environnemental et matériel de l'IA
@@ -1002,7 +1002,8 @@ Derrière le « cloud » et le « gratuit », il y a de vastes infrastructures b
 </div>
 
 <div class="mt-3 p-1 bg-red-50 border border-red-200 rounded-lg text-sm text-center">
-💡 Les outils d'IA doivent répondre aussi à la question <b>« à quel prix ? »</b> — énergie, eau, carbone, matériaux.
+💡 Les outils d'IA doivent répondre aussi à la question <b>« à quel prix ? »</b> — énergie, eau, carbone, matériaux. <BR></BR>
+Il faut rendre le coût <b><i>visible</i></b> pour l'utilisateur final.
 </div>
 
 <!-- Notes : Deuxième volet de la facture, le plus dur à faire passer : le coût matériel et environnemental. Chiffres à actualiser selon les dernières études (entraînement vs inférence, eau des data centers). -->
