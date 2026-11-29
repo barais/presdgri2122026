@@ -55,7 +55,8 @@ layout: center
      -  Le principe:  votre harnais, vos outils, vos données chez vous, le cerveau dans un cloud souverain
 5. **Une seconde démo** — la review d'un article de recherche *(live)*
 6. **Ce que ça change** pour l'ESR
-7. **Tout cela est il bien raisonnable ?**
+7. **Tout cela est-il bien raisonnable ?**
+8. **Et maintenant ?**
 
 <!-- Notes : Annoncer qu'on garde la partie technique brève et qu'on se concentre sur le sens. -->
 
