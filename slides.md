@@ -893,21 +893,6 @@ Le meilleur des deux mondes : des outils familiers et soignés, adossés à des 
 
 
 
----
-layout: center
----
-
-# 6. Et maintenant ?
-
-1. 🔬 **Poursuivre la recherche** — création de 2 nouvelles équipes de recherche avec le **centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
-2. 📈 **Étendre** l'expérimentation — doctorants, équipes, comités de lecture
-3. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
-4. 🎓 **Former** personnels et étudiants
-5. 📋 **Formaliser** les usages — charte, cadre d'usage
-6. ⚠️ **Comprendre et essayer de mitiger** l'ensemble des risques liés à l'agentique
-
-
-<!-- Notes : Ouverture. Si la rectrice le souhaite, proposer un atelier de prise en main pour ses équipes. -->
 
 
 ---
@@ -922,7 +907,7 @@ layout: section
 
 ---
 
-# 7. Une technologie qui va (trop) vite
+# 7. Une technologie qui va très vite (trop?)
 
 <div class="text-lg text-gray-600 mb-2">
 Chaque semaine apporte un nouveau modèle, une nouvelle capacité. Le rythme de l'innovation dépasse celui des <b>cadres</b> qui devraient l'encadrer.
@@ -1016,7 +1001,7 @@ Derrière le « cloud » et le « gratuit », il y a de vastes infrastructures b
 </div>
 
 <div class="mt-3 p-1 bg-red-50 border border-red-200 rounded-lg text-sm text-center">
-💡 Pose concrète : les outils d'IA doivent répondre aussi à la question <b>« à quel prix ? »</b> — énergie, eau, carbone, matériaux.
+💡 Les outils d'IA doivent répondre aussi à la question <b>« à quel prix ? »</b> — énergie, eau, carbone, matériaux.
 </div>
 
 <!-- Notes : Deuxième volet de la facture, le plus dur à faire passer : le coût matériel et environnemental. Chiffres à actualiser selon les dernières études (entraînement vs inférence, eau des data centers). -->
@@ -1109,6 +1094,23 @@ li {
 
 }
 </style>
+
+---
+layout: center
+---
+
+# 8. Et maintenant ?
+
+1. 🔬 **Poursuivre la recherche** — création de 2 nouvelles équipes de recherche avec le **centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
+2. 📈 **Étendre** l'expérimentation de manière raisonnée — doctorants, équipes, comités de lecture
+3. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
+4. 📋 **Formaliser** les usages — charte, cadre d'usage
+5. 🎓 **Former** personnels et étudiants (sur la technologie et son usage)
+6. ⚠️ **Comprendre et essayer de mitiger** l'ensemble des risques liés à l'agentique
+
+
+<!-- Notes : Ouverture. Si la rectrice le souhaite, proposer un atelier de prise en main pour ses équipes. -->
+
 
 
 ---
