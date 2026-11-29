@@ -589,7 +589,7 @@ zoom: 0.98
 </div>
 
 <div v-click class="border-t-4 border-blue-500 rounded-lg p-4 shadow-sm">
-  <div class="font-bold text-blue-700 mb-2">Quel trajectoire pour l'ESR</div>
+  <div class="font-bold text-blue-700 mb-2">Quelle trajectoire pour l'ESR</div>
   <ul class="space-y-1.5">
     <li>Vers une infrastructure fédérée <b>ouverte à l'ensemble de l'ESR</b></li>
   </ul>
