@@ -633,7 +633,7 @@ La question honnête à se poser. Et la réponse tient moins au <b>modèle</b> q
 </div>
 
 <div class="mt-6 p-3 bg-gray-100 rounded-lg text-center text-sm">
-C'est le cœur de la réponse ILaaS : <b>les mêmes modèles, les mêmes outils</b> — mais hébergés dans une infrastructure que l'ESR maîtrise.
+C'est le cœur de la réponse ILaaS : <b>des modèles <i>poids ouverts</i>, les mêmes outils</b>, hébergés dans une infrastructure que l'ESR maîtrise
 </div>
 
 <!-- Notes : On anticipe la contre-argumentation la plus fréquente (« pourquoi se compliquer la vie ? »). On concède d'emblée la qualité pour ne pas être caricatural, puis on pose les trois freins qui relèvent de la mission de service public : souveraineté, coût mutualisable, confidentialité. Enchaîne naturellement sur la trajectoire RAGaRenn → ILaaS. -->
