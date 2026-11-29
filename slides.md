@@ -53,8 +53,9 @@ layout: center
 3. **Une première démo**
 4. **Une trajectoire pour l'ESR** — de RAGaRenn à la fédération ILaaS
      -  Le principe:  votre harnais, vos outils, vos données chez vous, le cerveau dans un cloud souverain
-6. **Une seconde démo** — la review d'un article de recherche *(live)*
-7. **Ce que ça change** pour l'ESR
+5. **Une seconde démo** — la review d'un article de recherche *(live)*
+6. **Ce que ça change** pour l'ESR
+7. **Tout cela est il bien raisonnable ?**
 
 <!-- Notes : Annoncer qu'on garde la partie technique brève et qu'on se concentre sur le sens. -->
 
@@ -891,6 +892,7 @@ Le meilleur des deux mondes : des outils familiers et soignés, adossés à des 
 ![](/img/d16.png)
 
 
+
 ---
 layout: center
 ---
@@ -899,13 +901,224 @@ layout: center
 
 1. 🔬 **Poursuivre la recherche** — création de 2 nouvelles équipes de recherche avec le **centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
 2. 📈 **Étendre** l'expérimentation — doctorants, équipes, comités de lecture
-3. 📋 **Formaliser** les usages — charte, cadre d'usage
-4. ⚠️ **Comprendre et mitiger** l'ensemble des risques liés à l'agentique
-5. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
-6. 🎓 **Former** personnels et étudiants
+3. 🤝 **Mutualiser** à l'échelle nationale — CINES (GENCI), AMUE, DINUM
+4. 🎓 **Former** personnels et étudiants
+5. 📋 **Formaliser** les usages — charte, cadre d'usage
+6. ⚠️ **Comprendre et essayer de mitiger** l'ensemble des risques liés à l'agentique
 
-<div v-click class="mt-8 text-xl font-bold">
-Merci — place à vos questions.
+
+<!-- Notes : Ouverture. Si la rectrice le souhaite, proposer un atelier de prise en main pour ses équipes. -->
+
+
+---
+layout: section
+---
+
+# 7. 🚨 Mais à quel prix ? Les problèmes de l'IA & de l'agentique
+
+## Une technologie qui va trop vite pour être soutenable
+
+<!-- Notes : Tournant de la présentation. Après avoir montré ce que la technologie permet, on pose lucidement la facture : rythme, énergie, ressources, et une cascade de risques. C'est ce qui justifie un cadre d'usage, pas un rejet ni un emballement. -->
+
+---
+
+# 7. Une technologie qui va (trop) vite
+
+<div class="text-lg text-gray-600 mb-2">
+Chaque semaine apporte un nouveau modèle, une nouvelle capacité. Le rythme de l'innovation dépasse celui des <b>cadres</b> qui devraient l'encadrer.
+</div>
+
+<div class="grid grid-cols-3 gap-4 text-sm mt-4">
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">⚡ Un marché en accélération permanente</div>
+  <ul class="space-y-1">
+    <li>Nouveaux modèles, outils et agents chaque semaine</li>
+    <li>Les besoins matériels et logiciels évoluent d'un mois à l'autre</li>
+    <li>Difficile de suivre, évaluer et maîtriser dans le temps</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">🚀 Déployer avant d'évaluer</div>
+  <ul class="space-y-1">
+    <li>Les systèmes sortent avant d'être suffisamment testés</li>
+    <li>Risque de confiance aveugle dans des résultats non vérifiés</li>
+    <li>Les garde-fous se construisent après coup</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">🏛️ Un cadre qui court après</div>
+  <ul class="space-y-1">
+    <li>Juridique (RGPD, AI Act) et éthique en rattrapage permanent</li>
+    <li>Institutions, formation, culture du risque en retard</li>
+    <li>Normes socles fixées par les entreprises, pas par la puissance publique</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="mt-5 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-center">
+⚠️ L'efficacité n'est pas la soutenabilité : la performance de la technologie dépasse notre capacité collective à l'assumer.
+</div>
+
+<!-- Notes : Premier volet de la facture : le rythme. Rappeler que l'AI Act européen entre en application progressivement, et ne couvre qu'une partie du champ. -->
+
+---
+zoom: 0.93
+---
+
+# 7. Le coût environnemental et matériel de l'IA
+
+<div class="text-lg text-gray-600 mb-2">
+Derrière le « cloud » et le « gratuit », il y a de vastes infrastructures bien physiques, gourmandes en <b>énergie</b>, en <b>eau</b> et en <b>matériaux</b>.
+</div>
+
+<div class="grid grid-cols-2 gap-4 text-sm mt-2">
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">⚡ Une consommation d'énergie qui explose</div>
+  <ul class="space-y-1">
+    <li>Entraîner un grand modèle consomme l'électricité de centaines de foyers sur un an</li>
+    <li>L'usage (chaque requête) ajoute une consommation permanente en croissance</li>
+    <li>Les data centers dopent la demande électrique dans le monde entier</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">💧 De l'énergie… mais aussi de l'eau</div>
+  <ul class="space-y-1">
+    <li>Énormes volumes d'eau pour refroidir les machines</li>
+    <li>Concurrence directe avec les usages humains et agricoles locaux</li>
+    <li>Empreinte croissante dans des régions déjà en stress hydrique</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">⛏️ Des ressources naturelles en jeu</div>
+  <ul class="space-y-1">
+    <li>Minerais et terres rares pour les puces et l'équipement</li>
+    <li>Renouvellement rapide du matériel → surconsommation</li>
+    <li>Empreinte carbone et déchets de la chaîne d'extraction au démantèlement</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">🌍 Un modèle peu soutenable</div>
+  <ul class="space-y-1">
+    <li>Objectif d'« IA souveraine » mais dépendance accrue aux infrastructures</li>
+    <li>Le coût environnemental est largement invisibilisé (externalisé)</li>
+    <li>Courbe de croissance incompatible avec les engagements climatiques</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="mt-3 p-1 bg-red-50 border border-red-200 rounded-lg text-sm text-center">
+💡 Pose concrète : les outils d'IA doivent répondre aussi à la question <b>« à quel prix ? »</b> — énergie, eau, carbone, matériaux.
+</div>
+
+<!-- Notes : Deuxième volet de la facture, le plus dur à faire passer : le coût matériel et environnemental. Chiffres à actualiser selon les dernières études (entraînement vs inférence, eau des data centers). -->
+<style>
+li {
+  font-size: 1em;
+  padding:0em;
+  margin-top: 0em;
+  margin-bottom: 0em;
+
+}
+</style>
+
+---
+zoom: 0.95
+---
+
+# 7. Au-delà de l'environnement, une cascade de risques
+
+<div class="grid grid-cols-3 gap-4 text-sm mt-2">
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">🎯 Fiabilité & hallucinations</div>
+  <ul class="space-y-1">
+    <li>Des réponses fausses, pourtant très convaincantes</li>
+    <li>Difficile à détecter sans expertise humaine</li>
+    <li>Risque accru quand l'agent <b>agit</b> de manière autonome</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">🔒 Sécurité & souveraineté</div>
+  <ul class="space-y-1">
+    <li>Fuites de données sensibles via les requêtes</li>
+    <li>Dépendance à des acteurs privés étrangers</li>
+    <li>Agents capables d'actions : surface d'attaque élargie</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">🧑‍💻 Emploi & compétences</div>
+  <ul class="space-y-1">
+    <li>Transformation profonde de certains métiers</li>
+    <li>Risque de déqualification / d'érosion des savoir-faire</li>
+    <li>Inégalités d'accès à la formation et aux outils</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">🧭 Biais & discrimination</div>
+  <ul class="space-y-1">
+    <li>Des biais hérités des données d'entraînement</li>
+    <li>Amplification de stéréotypes à grande échelle</li>
+    <li>Difficulté d'auditer et de garantir l'équité</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">📰 Désinformation</div>
+  <ul class="space-y-1">
+    <li>Génération massive de contenus faux ou trompeurs</li>
+    <li>Fraude, deepfakes, manipulation de l'opinion</li>
+    <li>Coût de la vérification et de la confiance</li>
+  </ul>
+</div>
+
+<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+  <div class="font-bold text-red-700 mb-2">⚖️ Responsabilité & éthique</div>
+  <ul class="space-y-1">
+    <li>Qui est responsable d'une décision agentique ?</li>
+    <li>Manque de transparence et d'explicabilité</li>
+    <li>Cadre éthique et réglementaire encore incomplet</li>
+  </ul>
+</div>
+
+</div>
+
+<div class="mt-2 p-2 bg-red-50 border border-red-200 rounded-lg text-sm text-center">
+🚨 Autant de raisons de ne pas s'emballer ni rejeter : mais de <b>cadrer, mesurer et utiliser avec sobriété et esprit critique</b>.
+</div>
+
+<!-- Notes : Troisième volet : les autres risques. Enchaîne sur « Et maintenant ? » — un agenda de recherche et d'usage responsable (mitigation, charte, formation). -->
+
+<style>
+li {
+  font-size: 1em;
+  padding:0em;
+  margin-top: 0em;
+  margin-bottom: 0em;
+
+}
+</style>
+
+
+---
+layout: cover
+---
+
+<div class="mt-8 text-xl font-bold">
+
+## Merci — place à vos questions.
+
 </div>
 
 <div v-click class="mt-8 text-sm font-bold">
@@ -914,5 +1127,3 @@ Merci — place à vos questions.
 
 
 </div>
-
-<!-- Notes : Ouverture. Si la rectrice le souhaite, proposer un atelier de prise en main pour ses équipes. -->
