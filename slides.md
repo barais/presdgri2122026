@@ -544,12 +544,13 @@ p {
 
 ---
 layout: default
+zoom: 0.98
 ---
 
 
 # 2.6. Synthèse du Vocabulaire Agentique
 
-<div class="p-5 bg-teal-50 dark:bg-teal-950 border border-teal-500 rounded-xl space-y-3">
+<div class="p-2 bg-teal-50 dark:bg-teal-950 border border-teal-500 rounded-xl space-y-1">
   <div class="font-bold text-teal-600 text-lg">L'anatomie complète d'un Agent :</div>
   <ul class="text-sm space-y-2">
     <li>🧠 <b>Cerveau :</b> Le LLM pilote le <i>contrôle</i> (plan, sélection, transition) ; sa « culture » sert ses décisions, pas la sortie. Déléguez le calcul exact aux outils — par fiabilité, pas par incapacité.</li>
@@ -564,8 +565,10 @@ layout: default
 
 <div class="mt-6 text-center text-sm text-gray-500">
   <div class="font-medium text-teal-600">En une phrase : <i>un agent = un LLM sous contrôle, une mémoire, des outils — et un harnais qui rend l'ensemble fiable.</i></div>
-  <div class="mt-2 text-xs text-gray-400">👉 Module 4 à suivre : les 4 patrons de conception agentiques.</div>
 </div>
+
+
+
 
 ----
 
