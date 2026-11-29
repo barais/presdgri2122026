@@ -487,19 +487,19 @@ layout: default
 
 # 2.5. Le Harnais (Harness) : L'armure de l'agent
 
-<div class="text-teal-600 font-semibold mb-4">
+<div class="text-teal-600 font-semibold mb-1">
   « On ne lâche jamais un LLM nu dans la nature : on l'enferme dans un harnais logiciel strict. »
 </div>
 
 Le **harnais** est le cadre logiciel déterministe qui pilote, bride et surveille l'agent pendant son cycle de vie. Il remplit deux fonctions vitales :
 
-<div class="grid grid-cols-2 gap-6 mt-4 text-xs">
+<div class="grid grid-cols-2 gap-2 mt-1 text-xs">
 
-<div class="p-4 border-2 border-teal-500 rounded-xl bg-teal-50 dark:bg-teal-950">
-  <div class="font-bold text-sm text-teal-600 mb-2">🛡️ 1. Le Harnais d'Exécution (Runtime)</div>
+<div class="p-2 border-2 border-teal-500 rounded-xl bg-teal-50 dark:bg-teal-950">
+  <div class="font-bold text-sm text-teal-600 mb-1">🛡️ 1. Le Harnais d'Exécution (Runtime)</div>
   <div class="text-gray-500 mb-3 italic">Garantir la sécurité et la stabilité en production</div>
 
-  <ul class="space-y-2">
+  <ul class="space-y-1">
     <li><b>Garde-fous de budget :</b> Plafond strict de tokens ($) et timeout temporel par session.</li>
     <li><b>Interception des actions critiques :</b> Bloquer les commandes destructrices (<code>DROP TABLE</code>, <code>rm</code>) et forcer une validation humaine (*Human-in-the-loop*).</li>
     <li><b>Isolation d'environnement :</b> Exécution du code dans une sandbox étanche (MicroVM / Docker éphémère).</li>
@@ -507,11 +507,11 @@ Le **harnais** est le cadre logiciel déterministe qui pilote, bride et surveill
   </ul>
 </div>
 
-<div class="p-4 border rounded-xl bg-gray-50 dark:bg-gray-800">
+<div class="p-2 border rounded-xl bg-gray-50 dark:bg-gray-800">
   <div class="font-bold text-sm text-indigo-500 mb-2">🧪 2. Le Harnais d'Évaluation (Eval)</div>
   <div class="text-gray-500 mb-3 italic">Mesurer scientifiquement la performance</div>
 
-  <ul class="space-y-2">
+  <ul class="space-y-1">
     <li><b>Banc d'épreuve reproductible :</b> Rejouer l'agent sur un ensemble de scénarios figés (ex. benchmarks style SWE-bench).</li>
     <li><b>Détection de régressions :</b> Vérifier qu'un changement de prompt ou de modèle ne casse pas 15% des cas passants.</li>
     <li><b>Asserters automatisés :</b> Vérifier l'état final du système plutôt que le texte produit (ex: <i>« le test unitaire du repo passe-t-il au vert ? »</i>).</li>
@@ -523,8 +523,23 @@ Le **harnais** est le cadre logiciel déterministe qui pilote, bride et surveill
 <div class="mt-6 p-2 bg-gray-100 dark:bg-gray-800 rounded text-center text-xs font-mono">
   👉 <b>Retenez cette règle d'ingénieur :</b> L'intelligence est dans le modèle, mais la fiabilité industrielle est dans le <u>harnais</u>.
 </div>
-```
 
+<style>
+.text-xs {
+  font-size: 0.8em;
+}
+.text-sm {
+  font-size: 0.8em;
+}
+li {
+  font-size: 0.8em;
+}
+p {
+  font-size: 0.8em;
+}
+
+
+</style>
 
 
 ---
