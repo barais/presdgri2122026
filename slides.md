@@ -47,9 +47,9 @@ layout: center
 ---
 
 # Au programme
-0. **Disclamer** 
+0. **Disclaimer** 
 1. **Le constat** — nos métiers évoluent vite
-2. **Quelques rappels sur l'agentique**  — L’IA arrête de répondre. Elle agit, calcule, fabrique des hypothèses, des plans d'expériences ...
+2. **Quelques rappels sur l'agentique**  — L’IA arrête de simplement répondre. Elle agit, calcule, fabrique des hypothèses, des plans d'expériences ...
 3. **Une première démo**
 4. **Une trajectoire pour l'ESR** — de RAGaRenn à la fédération ILaaS
      -  Le principe:  votre harnais, vos outils, vos données chez vous, le cerveau dans un cloud souverain
@@ -369,7 +369,7 @@ layout: two-cols-header
 
 # 2.2. Le Cerveau : Le LLM comme moteur cognitif
 
-Dans l'agent, le LLM n'est pas utilisé pour sa "culture", mais comme **machine à états sémantique**.
+Dans l'agent, le LLM n'est pas utilisé pour sa "culture", mais comme **orchestrateur**.
 
 ::left::
 ### Ses responsabilités :
@@ -483,12 +483,229 @@ li {
 </style>
 
 
+---
+layout: default
+---
+
+# 2.5. Les Skills (Agent Skills) : la mémoire procédurale
+
+Les Skills ne connectent pas un agent à des outils : ils lui apprennent **comment faire son travail**. Lancés par Anthropic en octobre 2025, publiés en **standard ouvert le 18 déc. 2025** (agentskills.io), aujourd'hui supportés par **40+ produits** (Claude Code, Copilot, pi.dev, Opencode, Hermes, VS Code, Codex, Cursor, Gemini CLI…).
+
+<div class="grid grid-cols-2 gap-6 mt-4 text-xs">
+
+<div class="p-4 border rounded-xl bg-gray-50 dark:bg-gray-800">
+
+### Principe
+
+- Un **Skill = un dossier** contenant un fichier **`SKILL.md`** (frontmatter YAML `name` + `description`, puis des instructions Markdown) + scripts, références et assets optionnels.
+- **Chargement progressif :** au démarrage, l'agent ne charge que le **frontmatter** (≈ 100 tokens par Skill). Les instructions complètes ne sont lues que **si la demande de l'utilisateur « matche » la description**.
+- ➜ On peut installer des dizaines de Skills **à coût de contexte quasi nul**.
+
+### Où les ranger
+- `.claude/skills/`, `.github/skills/`, `.agents/skills/`
+- Commités dans le repo git → **partage d'équipe immédiat, versionnés**.
+
+</div>
+
+<div class="p-1 border-1 border-sky-500 rounded-xl bg-sky-50 dark:bg-sky-950">
+
+### La différence avec MCP (à retenir)
+
+<table class="text-xs w-full">
+  <thead>
+    <tr class="border-b">
+      <th class="text-left py-1">Primitive</th>
+      <th class="text-left py-1">Rôle</th>
+      <th class="text-left py-1">Coût de contexte</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="border-b">
+      <td class="py-1 font-bold">Skills</td>
+      <td class="py-1">Savoir-faire procédural (comment faire)</td>
+      <td class="py-1">≈ 0 token au repos, chargé à la demande</td>
+    </tr>
+    <tr class="border-b">
+      <td class="py-1 font-bold">MCP</td>
+      <td class="py-1">Connectivité externe (outils, données, APIs)</td>
+      <td class="py-1">Lourd : ~55k tokens pour 5 serveurs / 58 outils (avant <i>tool search</i> −85 %)</td>
+    </tr>
+    <tr>
+      <td class="py-1 font-bold">CLAUDE.md</td>
+      <td class="py-1">Contexte permanent (chargé à chaque session)</td>
+      <td class="py-1">Toujours chargé → à garder court</td>
+    </tr>
+  </tbody>
+</table>
+
+### Ils se composent
+Un Skill peut <b>pilotater un serveur MCP</b> : définir quels outils appeler, dans quel ordre et avec quelles vérifications intercalées (référence par nom complet, ex. `BigQuery:bigquery_schema`).
+
+</div>
+
+</div>
+
+
+<style>
+h3 {
+  font-size:1.4em;
+}
+p{
+  margin-top:0em;
+  margin-bottom:0em;
+  font-size:0.85em;
+}
+td {
+  padding-top:0.5em;
+  padding-bottom:0.5em;
+}
+  </style>
+
+
+
 
 ---
 layout: default
 ---
 
-# 2.5. Le Harnais (Harness) : L'armure de l'agent
+# 2.5. Écrire un Skill : anatomie d'un `SKILL.md`
+
+La **description** est la clé de routage : c'est sur elle seule que l'agent décide de charger le Skill. Elle doit décrire *ce que fait* le Skill **et** *quand l'utiliser*, à la 3ᵉ personne, avec le vocabulaire que tape réellement l'utilisateur.
+
+<div class="grid grid-cols-2 gap-6 mt-4 items-start">
+
+<div class="p-3 bg-gray-900 text-gray-100 rounded-lg font-mono text-[11px] leading-relaxed overflow-auto">
+
+<div class="text-sky-400 font-bold">// .claude/skills/document-academique/SKILL.md</div>
+--<br/>
+name: document-academique<br/>
+description: Rédiger et mettre en forme un document <br/>
+&nbsp;&nbsp;pédagogique (capsule, cours, mémoire) aux normes<br/>
+&nbsp;&nbsp;de l'université. À utiliser dès qu'un fichier .md<br/>
+&nbsp;&nbsp;de cours, une synthèse ou une soutenance est<br/>
+&nbsp;&nbsp;demandé(e).<br/>
+allowed-tools: Bash Read Write<br/>
+--<br/>
+<br/>
+# Rédaction d'un document académique<br/>
+1. Lire le référentiel de style : `references/style-guide.md`.<br/>
+2. Récupérer le plan thématique dans `references/plan.md`.<br/>
+3. Structurer : intro ➔ 3 parties ➔ synthèse ➔ quiz.<br/>
+4. Respecter le vocabulaire du domaine (pas de marketing).<br/>
+5. Terminer par un appel à « vérification factuelle ».<br/>
+
+<div class="text-sky-400 font-bold">// references/style-guide.md (chargé à la demande)</div>
+Capsule ≤ 12 min, slides ≤ 15, code doit être exécutable…
+
+</div>
+
+<div class="text-xs space-y-2">
+
+<div class="p-3 border rounded bg-gray-50 dark:bg-gray-800">
+  <b>✍️ Bonnes pratiques</b>
+  <ul class="mt-1 space-y-1">
+    <li>Garde un corps <b>< 500 lignes / ~5 000 tokens</b> ; découpe le reste en fichiers de référence liés à 1 niveau.</li>
+    <li>Restreins avec `allowed-tools` (ex. `Bash Read`) : limite d'écriture = limite de sécurité.</li>
+    <li>Partage par versionnement via `.claude/skills/` ; génère le scaffold avec le Skill officiel `skill-creator`.</li>
+  </ul>
+</div>
+
+
+</div>
+
+</div>
+
+<style>
+h3 {
+  font-size:1.4em;
+}
+p{
+  margin-bottom:0em;
+  font-size:0.85em;
+}
+td {
+  padding-top:0.5em;
+  padding-bottom:0.5em;
+}
+  </style>
+
+---
+layout: default
+---
+
+# 2.5. Écrire un Skill : anatomie d'un `SKILL.md`
+
+La **description** est la clé de routage : c'est sur elle seule que l'agent décide de charger le Skill. Elle doit décrire *ce que fait* le Skill **et** *quand l'utiliser*, à la 3ᵉ personne, avec le vocabulaire que tape réellement l'utilisateur.
+
+<div class="grid grid-cols-2 gap-6 mt-4 items-start">
+
+<div class="p-3 bg-gray-900 text-gray-100 rounded-lg font-mono text-[11px] leading-relaxed overflow-auto">
+
+<div class="text-sky-400 font-bold">// .claude/skills/document-academique/SKILL.md</div>
+--<br/>
+name: document-academique<br/>
+description: Rédiger et mettre en forme un document <br/>
+&nbsp;&nbsp;pédagogique (capsule, cours, mémoire) aux normes<br/>
+&nbsp;&nbsp;de l'université. À utiliser dès qu'un fichier .md<br/>
+&nbsp;&nbsp;de cours, une synthèse ou une soutenance est<br/>
+&nbsp;&nbsp;demandé(e).<br/>
+allowed-tools: Bash Read Write<br/>
+--<br/>
+<br/>
+# Rédaction d'un document académique<br/>
+1. Lire le référentiel de style : `references/style-guide.md`.<br/>
+2. Récupérer le plan thématique dans `references/plan.md`.<br/>
+3. Structurer : intro ➔ 3 parties ➔ synthèse ➔ quiz.<br/>
+4. Respecter le vocabulaire du domaine (pas de marketing).<br/>
+5. Terminer par un appel à « vérification factuelle ».<br/>
+
+<div class="text-sky-400 font-bold">// references/style-guide.md (chargé à la demande)</div>
+Capsule ≤ 12 min, slides ≤ 15, code doit être exécutable…
+
+</div>
+
+<div class="text-xs space-y-2">
+
+
+<div class="p-3 border-2 border-amber-400 rounded bg-amber-50 dark:bg-amber-950">
+  <b>⚠️ Sécurité (chaîne d'approvisionnement)</b>
+  <ul class="mt-1 space-y-1">
+    <li>Un SKILL.md est du Markdown lisible : **lisez-le avant installation**, auditez les scripts embarqués (appels réseau non documentés, métadonnées auto-déclarées).</li>
+    <li>Gardez des garde-fous Hooks `PreToolUse` (bloquer `rm`, `curl | sh`) et un répertoire de travail limité au projet.</li>
+    <li>Privilégiez `anthropics/skills` et les éditeurs vérifiés (Vercel, Trail of Bits…).</li>
+  </ul>
+</div>
+<div class="mt-3 p-2 bg-sky-50 dark:bg-sky-950 border border-sky-400/40 rounded text-center text-xs">
+  💡 un Skill est un fichier texte <i>souverain, portable, versionné</i>, il fonctionne avec 40+ agents, chez nous comme dans le cloud.  <BR/>
+  C'est notre « procédure métier » partagée.
+</div>
+
+</div>
+
+</div>
+
+
+<style>
+h3 {
+  font-size:1.4em;
+}
+p{
+  margin-bottom:0em;
+  font-size:0.85em;
+}
+td {
+  padding-top:0.5em;
+  padding-bottom:0.5em;
+}
+  </style>
+
+
+
+---
+layout: default
+---
+
+# 2.6. Le Harnais (Harness) : L'armure de l'agent
 
 <div class="text-teal-600 font-semibold mb-1">
   « On ne lâche jamais un LLM nu dans la nature : on l'enferme dans un harnais logiciel strict. »
@@ -551,7 +768,7 @@ zoom: 0.98
 ---
 
 
-# 2.6. Synthèse du Vocabulaire Agentique
+# 2.7. Synthèse du Vocabulaire Agentique
 
 <div class="p-2 bg-teal-50 dark:bg-teal-950 border border-teal-500 rounded-xl space-y-1">
   <div class="font-bold text-teal-600 text-lg">L'anatomie complète d'un Agent :</div>
@@ -907,36 +1124,38 @@ layout: section
 <!-- Notes : Tournant de la présentation. Après avoir montré ce que la technologie permet, on pose lucidement la facture : rythme, énergie, ressources, et une cascade de risques. C'est ce qui justifie un cadre d'usage, pas un rejet ni un emballement. -->
 
 ---
+zoom: 0.91
+---
 
 # 7. Une technologie qui va très vite (trop?)
 
-<div class="text-lg text-gray-600 mb-2">
+<div class="text-lg text-gray-600 mb-4">
 Chaque semaine apporte un nouveau modèle, une nouvelle capacité. Le rythme de l'innovation dépasse celui des <b>cadres</b> qui devraient l'encadrer.
 </div>
 
 <div class="grid grid-cols-3 gap-4 text-sm mt-4">
 
-<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+<div class="border-t-1 border-red-500 rounded-lg p-1 shadow-sm">
   <div class="font-bold text-red-700 mb-2">⚡ Un marché en accélération permanente</div>
-  <ul class="space-y-1">
+  <ul class="space-y-0.5">
     <li>Nouveaux modèles, outils et agents chaque semaine</li>
     <li>Les besoins matériels et logiciels évoluent d'un mois à l'autre</li>
     <li>Difficile de suivre, évaluer et maîtriser dans le temps</li>
   </ul>
 </div>
 
-<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+<div class="border-t-1 border-red-500 rounded-lg p-1 shadow-sm">
   <div class="font-bold text-red-700 mb-2">🚀 Déployer avant d'évaluer</div>
-  <ul class="space-y-1">
+  <ul class="space-y-0.5">
     <li>Les systèmes sortent avant d'être suffisamment testés</li>
     <li>Risque de confiance aveugle dans des résultats non vérifiés</li>
     <li>Les garde-fous se construisent après coup</li>
   </ul>
 </div>
 
-<div class="border-t-2 border-red-500 rounded-lg p-2 shadow-sm">
+<div class="border-t-1 border-red-500 rounded-lg p-1 shadow-sm">
   <div class="font-bold text-red-700 mb-2">🏛️ Un cadre qui court après</div>
-  <ul class="space-y-1">
+  <ul class="space-y-0.5">
     <li>Juridique (RGPD, AI Act) et éthique en rattrapage permanent</li>
     <li>Institutions, formation, culture du risque en retard</li>
     <li>Normes socles fixées par les entreprises, pas par la puissance publique</li>
@@ -945,11 +1164,41 @@ Chaque semaine apporte un nouveau modèle, une nouvelle capacité. Le rythme de 
 
 </div>
 
-<div class="mt-5 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-center">
-⚠️ L'efficacité n'est pas la soutenabilité : la performance de la technologie dépasse notre capacité collective à l'assumer.
+<div class="border-t-1 border-amber-500 rounded-lg mt-4 ">
+  <div class="font-bold text-amber-700 mb-2">🧠 Le facteur humain : pas <b>QU</b>'une capacité collective</div>
+  <ul>
+    <li><b>Maîtrise individuelle</b> : notre capacité à appréhender, utiliser et garder la main sur les outils: <i>pas seulement un garde-fou institutionnel</i></li>
+    <li><b>Sens du travail</b>, en particulier de recherche : comprendre, vérifier, corriger, apprendre: <i>pas juste produire</i></li>
+    <li>Si l'outil fait tout à notre place, <b>qu'aurons-nous appris</b> ? Un usage qui délègue sans comprendre appauvrit la formation et l'expertise</li>
+  </ul>
+</div>
+
+<div class="mt-4 p-1 bg-red-50 border border-red-200 rounded-lg text-sm text-center">
+⚠️ L'efficacité n'est pas la soutenabilité : la performance de la technologie dépasse notre capacité à l'assumer <BR></BR>
+ <b>collectivement</b> (cadres, énergie) mais aussi <b>individuellement</b> (maîtrise, sens du travail, apprentissage).
 </div>
 
 <!-- Notes : Premier volet de la facture : le rythme. Rappeler que l'AI Act européen entre en application progressivement, et ne couvre qu'une partie du champ. -->
+
+<style>
+li {
+  margin-bottom:0em;
+  margin-top:0em;
+  padding:0em;
+
+}
+p{
+  margin-bottom:0em;
+}
+td {
+  padding-top:0.5em;
+  padding-bottom:0.5em;
+}
+.slidev-layout li {
+  line-height: 1.5rem;
+  font-size: 1rem;
+}
+  </style>
 
 ---
 zoom: 0.92
