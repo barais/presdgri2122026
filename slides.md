@@ -30,7 +30,7 @@ layout: cover
 ---
 # Un voyage au coeur de la vie de laboratoire
 
-## L’IA arrête de répondre. Elle agit, calcule, fabrique des hypothèses, des plans d'expériences ...
+## L’IA arrête de "*simplement répondre*". Elle agit, calcule, fabrique des hypothèses, des plans d'expériences ...
 
 *De RAGaRenn vers ILaaS : expérimenter au sein du cloud fédéré de l'ESR*
 
