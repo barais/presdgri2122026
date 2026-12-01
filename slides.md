@@ -1374,6 +1374,18 @@ layout: center
 # 8. Et maintenant ?
 
 1. 🔬 **Poursuivre la recherche** — <i>e.g.</i> création de 2 nouvelles équipes de recherche commune **IRISA/centre INRIA** (IA générative, reproductibilité & découvertes scientifiques) ; **un PEPR en cours d'écriture**
+
+   <div class="flex items-center justify-center gap-8 mt-4">
+     <a href="https://hywokx.alaua.fr/" target="_blank" class="flex flex-col items-center gap-2">
+       <img src="/img/qrcode-eq1.png" class="h-24 w-24" alt="Équipe 1"/>
+       <span class="text-xs font-bold text-emerald-300">site</span>
+     </a>
+     <a href="https://blog.mathieuacher.com/talk-enhancer-2026" target="_blank" class="flex flex-col items-center gap-2">
+       <img src="/img/qrcode-eq2.png" class="h-24 w-24" alt="Équipe 2"/>
+       <span class="text-xs font-bold text-sky-300">pres</span>
+     </a>
+   </div>
+
 2. 📈 **Étendre** l'expérimentation de manière raisonnée — doctorants, équipes, services
 3. 🤝 **Mutualiser** les ressources à l'échelle nationale — CINES (GENCI), AMUE, DINUM
 4. 📋 **Formaliser** les usages — charte, cadre d'usage
