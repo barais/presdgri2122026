@@ -339,7 +339,7 @@ La rupture fondamentale : **parler vs agir**.
 
 ### L'Agent (Actif)
 - **Rôle :** Opérateur orienté vers un **objectif**
-- **Action :** Dispose d'**effets de bord**
+- **Actions :** Dispose d'**effets de bord**
   - Lit une base de données
   - Écrit un fichier sur disque
   - Appelle une API de paiement
@@ -407,7 +407,7 @@ Dans l'agent, le LLM n'est pas utilisé pour sa "culture", mais comme **orchestr
   </p>
   <ul class="text-xs mt-2 space-y-2">
     <li><b>Modèles rapides (ex. Haiku, GPT-4o-mini) :</b> très bons pour les sous-tâches simples (extraction, résumé d'un outil).</li>
-    <li><b>Modèles de raisonnement (ex. o1, R1, Sonnet) :</b> indispensables pour l'orchestration principale, le backtracking et la détection d'erreurs d'exécution.</li>
+    <li><b>Modèles de raisonnement (<i>ex.</i> o1, R1, Sonnet, (coûteux)) :</b> indispensables pour l'orchestration principale, le backtracking et la détection d'erreurs d'exécution.</li>
   </ul>
 </div>
 
