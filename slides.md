@@ -209,7 +209,7 @@ La mutation ne touche pas que la recherche : tout métier qui <b>manipule de l'i
 
 <div class="mt-3 p-2 bg-teal-50 dark:bg-teal-950 border-2 border-teal-500 rounded-xl shadow-sm text-sm">
   <b>🔧 Construire ses propres outils</b><br/>
-  <span class="text-xs">Le vrai accélérateur : on ne subit plus les outils des éditeurs. Chacun se <b>fabrique ses propres skills, connecteurs (MCP) et automatisations</b> pour accélérer son propre travail.</span>
+  <span class="text-xs">Le vrai accélérateur : on ne subit plus les outils des éditeurs. Chacun se <b>fabrique ses propres <i>skills</i>, <i>connecteurs (MCP)</i> et automatisations</b> pour accélérer son propre travail.</span>
 </div>
 
 <div class="mt-3 p-3 bg-gray-100 rounded-lg text-center text-sm">
@@ -291,7 +291,7 @@ Un couteau suisse protéiforme pour le traitement textuel :
 - 💻 **Programmation assistée**
   - Écriture de boilerplate, détection de bugs, conversion de langages (Python ↔ OCaml)
 - 🛠️ **Génération de code**
-  - Création de scripts et programmes complets, de tests unitaires, et de correctifs de bugs à partir d'une simple description
+  - Création de scripts et programmes complets pour contourner ses propres limites
 
 </v-clicks>
 
