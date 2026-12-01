@@ -1378,11 +1378,11 @@ layout: center
    <div class="flex items-center justify-center gap-8 mt-4">
      <a href="https://hywokx.alaua.fr/" target="_blank" class="flex flex-col items-center gap-2">
        <img src="/img/qrcode-eq1.png" class="h-24 w-24" alt="Équipe 1"/>
-       <span class="text-xs font-bold text-emerald-300">site</span>
+       <span class="text-xs font-bold text-emerald-300">site équipe 1</span>
      </a>
      <a href="https://blog.mathieuacher.com/talk-enhancer-2026" target="_blank" class="flex flex-col items-center gap-2">
        <img src="/img/qrcode-eq2.png" class="h-24 w-24" alt="Équipe 2"/>
-       <span class="text-xs font-bold text-sky-300">pres</span>
+       <span class="text-xs font-bold text-sky-300">pres équipe 2</span>
      </a>
    </div>
 
